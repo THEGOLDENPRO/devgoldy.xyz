@@ -41,7 +41,9 @@ async def index(request: Request):
     )
 
     return templates.TemplateResponse(
-        "blogs/index.html", {
+        request,
+        name = "blogs/index.html",
+        context = {
             "top_post": None if posts == [] else posts[0],
             "posts": posts,
 
@@ -99,7 +101,9 @@ async def read_post(request: Request, id: int):
     )
 
     return templates.TemplateResponse(
-        "blogs/post.html", {
+        request,
+        name = "blogs/post.html",
+        context = {
             "id": id, 
             "blog_name": post_data["name"], 
             "blog_date_added": datetime.fromisoformat(post_data["date_added"]).strftime("%b %d %Y"),

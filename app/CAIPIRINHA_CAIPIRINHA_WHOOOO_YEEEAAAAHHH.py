@@ -24,7 +24,9 @@ async def CAIPIRINHA_CAIPIRINHA_WHOOOO_YEEEAAAAHHH_or_http_exception(request: Re
     if exception.status_code == 404 and not is_mobile_device(user_agent_string):
         # I don't wanna redirect hence the use of file response.
         return templates.TemplateResponse(
-            "404.html", {
+            request,
+            name = "404.html",
+            context = {
                 "request": request,
                 "detail": exception.detail
             },

@@ -20,7 +20,9 @@ config = Config(constants.CONFIG_PATH)
 @router.get("/anime")
 async def anime_(request: Request):
     return templates.TemplateResponse(
-        "linker.html", {
+        request,
+        name = "linker.html",
+        context = {
             "request": request,
             "title": "Goldy's Anime List",
             "description": "Check out my always up-to-date anime list!",
@@ -34,7 +36,9 @@ async def anime_(request: Request):
 @router.get("/github")
 async def github(request: Request):
     return templates.TemplateResponse(
-        "linker.html", {
+        request,
+        name = "linker.html",
+        context = {
             "request": request,
             "title": "Goldy's GitHub",
             "description": "Check out my open-source work at GitHub!",
@@ -48,7 +52,9 @@ async def github(request: Request):
 @router.get("/discord")
 async def discord(request: Request):
     return templates.TemplateResponse(
-        "linker.html", {
+        request,
+        name = "linker.html",
+        context = {
             "request": request,
             "title": "Goldy's Discord",
             "description": "Friend me on Discord to get in touch.",
@@ -68,7 +74,9 @@ async def custom_linkers(request: Request, linker_id: str):
         if linker.get("id") == linker_id:
 
             return templates.TemplateResponse(
-                "linker.html", {
+                request,
+                name = "linker.html",
+                context = {
                     "request": request,
                     "title": linker["title"],
                     "description": linker["description"],

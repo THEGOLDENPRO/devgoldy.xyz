@@ -1,5 +1,5 @@
 import typing
-from typing import Literal
+from typing import Literal, Any
 
 import os
 import random
@@ -118,7 +118,9 @@ async def index(request: Request, mode: Literal["legacy", "stable"] = constants.
     about_me_content = markdown_sections.get_section_html("about_me")
 
     return templates.TemplateResponse(
-        "legacy_index.html" if mode == "legacy" else "index.html", {
+        request,
+        name = "legacy_index.html" if mode == "legacy" else "index.html",
+        context = {
             "status": status_msg,
             "about_me_content": about_me_content,
             "blog_posts": blog_posts,
@@ -145,7 +147,9 @@ async def privacy(request: Request):
     content = privacy_policy_content.split("</blockquote>", 1)[1]
 
     return templates.TemplateResponse(
-        "privacy_policy.html", {
+        request,
+        name = "privacy_policy.html",
+        context = {
             "edit_date": edit_date,
             "privacy_policy": content,
 
@@ -165,9 +169,9 @@ async def mopping_girl(request: Request):
     )
 
     return templates.TemplateResponse(
-        "give_mg_salary.html", {
-            **context.data
-        }
+        request,
+        name = "give_mg_salary.html",
+        context = typing.cast(dict[str, Any], context.data)
     )
 
 @app.get("/favicon.ico")
