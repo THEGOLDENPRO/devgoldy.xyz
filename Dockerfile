@@ -1,6 +1,6 @@
-FROM python:3.13.12-slim-bookworm
+FROM python:3.13.18-slim-bookworm
 
-COPY --from=ghcr.io/astral-sh/uv:0.11.2 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.5 /uv /uvx /bin/
 
 USER root
 
